@@ -48,8 +48,8 @@ function parsePlantUML(puml, diagramType = 'class') {
         const entityMatch = line.match(entityRegex);
         if (entityMatch) {
             const typeStr = entityMatch[1];
-            const name = entityMatch[2];
-            const alias = entityMatch[3] || name;
+            const name = entityMatch[2].trim();
+            const alias = entityMatch[3] ? entityMatch[3].trim() : name;
             
             let mdjType = "UMLClass";
             if (typeStr === 'interface') mdjType = "UMLInterface";
