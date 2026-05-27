@@ -31,7 +31,7 @@ function parsePlantUML(puml, diagramType = 'class') {
     const entityRegex = /^(abstract\s+class|class|interface|enum|actor|usecase)\s+"?([^"{]+)"?(?:\s+as\s+([a-zA-Z0-9_]+))?\s*\{?/;
     const attrRegex = /^(?:([+\-#~])\s*)?([a-zA-Z0-9_]+)(?:\s*:\s*([^=]*))?(?:\s*=\s*(.*))?$/;
     const opRegex = /^(?:([+\-#~])\s*)?([a-zA-Z0-9_]+)\((.*)\)(?:\s*:\s*(.*))?$/;
-    const relRegex = /^"?([a-zA-Z0-9_]+)"?\s*(?:"([^"]+)")?\s*([<|.*o+]*--+[-]*[>|.*o+]*|[<|.*o+]*\.\.+[\.]*[>|.*o+]*)\s*(?:"([^"]+)")?\s*"?([a-zA-Z0-9_]+)"?(?:\s*:\s*(.*))?$/;
+    const relRegex = /^"?([a-zA-Z0-9_]+)"?\s*(?:"([^"]+)")?\s*([<|.*o+]*(?:-[a-zA-Z]*){2,}[>|.*o+]*|[<|.*o+]*(?:\.[a-zA-Z]*){2,}[>|.*o+]*)\s*(?:"([^"]+)")?\s*"?([a-zA-Z0-9_]+)"?(?:\s*:\s*(.*))?$/;
     
     const visibilityMap = {
         '+': 'public',
@@ -205,11 +205,23 @@ function parsePlantUML(puml, diagramType = 'class') {
                     if (linkStr.includes("<..")) { src = el2; tgt = el1; }
                 }
 
+                let finalRelName = relName ? relName.trim() : "";
+                if (finalRelName) {
+                    const rNameLower = finalRelName.toLowerCase();
+                    if (rNameLower.includes("<<include>>")) {
+                        relType = "UMLInclude";
+                        finalRelName = finalRelName.replace(/<<include>>/i, "").trim();
+                    } else if (rNameLower.includes("<<extend>>") || rNameLower.includes("<<extends>>")) {
+                        relType = "UMLExtend";
+                        finalRelName = finalRelName.replace(/<<extends?>>/i, "").trim();
+                    }
+                }
+
                 const relationship = {
                     _type: relType,
                     _id: generateId(),
                     _parent: { "$ref": src._id },
-                    name: relName ? relName.trim() : "",
+                    name: finalRelName,
                     source: { "$ref": src._id },
                     target: { "$ref": tgt._id }
                 };
