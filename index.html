@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantUML to StarUML Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#paint0_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#paint1_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#paint2_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00F0FF"/>
+                            <stop offset="1" stop-color="#5773FF"/>
+                        </linearGradient>
+                        <linearGradient id="paint1_linear" x1="2" y1="17" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00F0FF"/>
+                            <stop offset="1" stop-color="#5773FF"/>
+                        </linearGradient>
+                        <linearGradient id="paint2_linear" x1="2" y1="12" x2="22" y2="17" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00F0FF"/>
+                            <stop offset="1" stop-color="#5773FF"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>PlantUML <span>to</span> StarUML</h1>
+            </div>
+            <p class="subtitle">Convert your PlantUML code to a structured StarUML project (.mdj) instantly.</p>
+        </header>
+
+        <main class="workspace">
+            <div class="editor-pane">
+                <div class="pane-header">
+                    <h2>PlantUML Source</h2>
+                    <span class="badge">.puml</span>
+                </div>
+                <textarea id="puml-input" placeholder="Paste your @startuml code here..." spellcheck="false">@startuml
+class User {
+  + String username
+  - String password
+  + login()
+  + logout()
+}
+
+class System {
+  + authenticate()
+}
+
+User "1" --> "1" System : uses
+@enduml</textarea>
+            </div>
+
+            <div class="controls-pane">
+                <select id="diagram-type" class="custom-select">
+                    <option value="class">Class Diagram</option>
+                    <option value="usecase">Use Case Diagram</option>
+                </select>
+                
+                <button id="convert-btn" class="btn primary-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    Convert
+                </button>
+            </div>
+
+            <div class="editor-pane">
+                <div class="pane-header">
+                    <h2>StarUML Structure</h2>
+                    <span class="badge">.mdj</span>
+                </div>
+                <div class="output-container">
+                    <pre id="mdj-output">{"_type": "Project", ...}</pre>
+                </div>
+                <button id="download-btn" class="btn secondary-btn" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download .mdj
+                </button>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Made with ❤️ by Agent. Note: Visual layouts must be drawn manually in StarUML after importing.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
