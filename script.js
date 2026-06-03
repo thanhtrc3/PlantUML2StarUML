@@ -3,6 +3,9 @@ function generateId() {
 }
 
 function parsePlantUML(puml, diagramType = 'class') {
+    if (diagramType === 'activity') {
+        return parseActivityDiagram(puml);
+    }
     const lines = puml.split('\n');
     
     // Core model
@@ -25,10 +28,12 @@ function parsePlantUML(puml, diagramType = 'class') {
     model._parent = { "$ref": project._id };
     
     let currentContainer = null;
+    let currentSubject = null;
     const elementsMap = {}; // name -> id
     
     // Regex patterns
     const entityRegex = /^(abstract\s+class|class|interface|enum|actor|usecase)\s+"?([^"{]+)"?(?:\s+as\s+([a-zA-Z0-9_]+))?\s*\{?/;
+    const subjectRegex = /^(?:rectangle|package|system|frame|node|folder|database)\s+"?([^"{]+)"?(?:\s+as\s+([a-zA-Z0-9_]+))?\s*\{?/;
     const attrRegex = /^(?:([+\-#~])\s*)?([a-zA-Z0-9_]+)(?:\s*:\s*([^=]*))?(?:\s*=\s*(.*))?$/;
     const opRegex = /^(?:([+\-#~])\s*)?([a-zA-Z0-9_]+)\((.*)\)(?:\s*:\s*(.*))?$/;
     const relRegex = /^"?([a-zA-Z0-9_]+)"?\s*(?:"([^"]+)")?\s*([<|.*o+]*(?:-[a-zA-Z]*){2,}[>|.*o+]*|[<|.*o+]*(?:\.[a-zA-Z]*){2,}[>|.*o+]*)\s*(?:"([^"]+)")?\s*"?([a-zA-Z0-9_]+)"?(?:\s*:\s*(.*))?$/;
@@ -57,10 +62,12 @@ function parsePlantUML(puml, diagramType = 'class') {
             else if (typeStr === 'actor') mdjType = "UMLActor";
             else if (typeStr === 'usecase') mdjType = "UMLUseCase";
             
+            const parent = model;
+            
             currentContainer = {
                 _type: mdjType,
                 _id: generateId(),
-                _parent: { "$ref": model._id },
+                _parent: { "$ref": parent._id },
                 name: name,
                 attributes: [],
                 operations: []
@@ -70,7 +77,8 @@ function parsePlantUML(puml, diagramType = 'class') {
                 currentContainer.isAbstract = true;
             }
             
-            model.ownedElements.push(currentContainer);
+            parent.ownedElements = parent.ownedElements || [];
+            parent.ownedElements.push(currentContainer);
             elementsMap[alias] = currentContainer;
             elementsMap[name] = currentContainer;
             
@@ -80,9 +88,37 @@ function parsePlantUML(puml, diagramType = 'class') {
             return;
         }
 
+        // 1.5 Match Use Case Subject
+        const subjectMatch = line.match(subjectRegex);
+        if (subjectMatch) {
+            const name = subjectMatch[1].trim();
+            const alias = subjectMatch[2] ? subjectMatch[2].trim() : name;
+            
+            currentSubject = {
+                _type: "UMLUseCaseSubject",
+                _id: generateId(),
+                _parent: { "$ref": model._id },
+                name: name,
+                ownedElements: []
+            };
+            
+            model.ownedElements.push(currentSubject);
+            elementsMap[alias] = currentSubject;
+            elementsMap[name] = currentSubject;
+            
+            if (!line.includes('{')) {
+                currentSubject = null;
+            }
+            return;
+        }
+
         // 2. Close bracket
         if (line === '}') {
-            currentContainer = null;
+            if (currentContainer) {
+                currentContainer = null;
+            } else if (currentSubject) {
+                currentSubject = null;
+            }
             return;
         }
 
@@ -257,6 +293,329 @@ function parsePlantUML(puml, diagramType = 'class') {
     return project;
 }
 
+function parseActivityDiagram(puml) {
+    const lines = puml.split('\n');
+    const project = {
+        _type: "Project",
+        _id: generateId(),
+        name: "PlantUML_Import",
+        ownedElements: [
+            {
+                _type: "UMLModel",
+                _id: generateId(),
+                _parent: { "$ref": null },
+                name: "ActivityModel",
+                ownedElements: []
+            }
+        ]
+    };
+    
+    const model = project.ownedElements[0];
+    model._parent = { "$ref": project._id };
+    
+    const activity = {
+        _type: "UMLActivity",
+        _id: generateId(),
+        _parent: { "$ref": model._id },
+        name: "Activity1",
+        nodes: [],
+        edges: [],
+        ownedElements: []
+    };
+    model.ownedElements.push(activity);
+
+    const activityDiagram = {
+        _type: "UMLActivityDiagram",
+        _id: generateId(),
+        _parent: { "$ref": activity._id },
+        name: "Main",
+        ownedViews: []
+    };
+    activity.ownedElements.push(activityDiagram);
+
+    let lastNodes = [];
+    let currentPartition = null;
+    const partitionsMap = {};
+    
+    function addNode(nodeType, name = "") {
+        const node = {
+            _type: nodeType,
+            _id: generateId(),
+            _parent: { "$ref": activity._id },
+            name: name
+        };
+        activity.nodes.push(node);
+        
+        if (currentPartition) {
+            currentPartition.nodes.push({ "$ref": node._id });
+        }
+        
+        lastNodes.forEach(lastNode => {
+            if (lastNode) {
+                const edge = {
+                    _type: "UMLControlFlow",
+                    _id: generateId(),
+                    _parent: { "$ref": activity._id },
+                    source: { "$ref": lastNode._id },
+                    target: { "$ref": node._id }
+                };
+                activity.edges.push(edge);
+            }
+        });
+        
+        lastNodes = [node];
+        return node;
+    }
+
+    let isMultilineAction = false;
+    let currentActionText = "";
+    const stack = [];
+    const nodesMap = {};
+
+    function getOrCreateOldNode(name) {
+        if (!nodesMap[name]) {
+            nodesMap[name] = {
+                _type: "UMLAction",
+                _id: generateId(),
+                _parent: { "$ref": activity._id },
+                name: name
+            };
+            activity.nodes.push(nodesMap[name]);
+        }
+        return nodesMap[name];
+    }
+
+    lines.forEach(line => {
+        let rawLine = line;
+        line = line.trim();
+        if (!line || line.startsWith('@') || line.startsWith("'") || line.startsWith("skinparam")) return;
+
+        // Old Syntax
+        const oldRelMatch = line.match(/^("?[^"]+"?|\(\*\))\s*(?:-[->]+|<-[-]+)\s*("?[^"]+"?|\(\*\))/);
+        if (oldRelMatch) {
+            let srcName = oldRelMatch[1].replace(/"/g, '');
+            let tgtName = oldRelMatch[2].replace(/"/g, '');
+            
+            let srcNode = null;
+            let tgtNode = null;
+
+            if (srcName === '(*)') {
+                srcNode = { _type: "UMLInitialNode", _id: generateId(), _parent: { "$ref": activity._id }, name: "" };
+                activity.nodes.push(srcNode);
+            } else {
+                srcNode = getOrCreateOldNode(srcName);
+            }
+
+            if (tgtName === '(*)') {
+                tgtNode = { _type: "UMLActivityFinalNode", _id: generateId(), _parent: { "$ref": activity._id }, name: "" };
+                activity.nodes.push(tgtNode);
+            } else {
+                tgtNode = getOrCreateOldNode(tgtName);
+            }
+
+            const edge = {
+                _type: "UMLControlFlow",
+                _id: generateId(),
+                _parent: { "$ref": activity._id },
+                source: { "$ref": srcNode._id },
+                target: { "$ref": tgtNode._id }
+            };
+            activity.edges.push(edge);
+            return;
+        }
+
+        // New Syntax
+        if (isMultilineAction) {
+            currentActionText += "\n" + rawLine;
+            if (line.endsWith(';')) {
+                isMultilineAction = false;
+                addNode("UMLAction", currentActionText.substring(0, currentActionText.length - 1).trim());
+            }
+            return;
+        }
+
+        if (line.startsWith('|') && line.endsWith('|')) {
+            const laneName = line.substring(1, line.length - 1).trim();
+            if (!partitionsMap[laneName]) {
+                const partition = {
+                    _type: "UMLActivityPartition",
+                    _id: generateId(),
+                    _parent: { "$ref": activity._id },
+                    name: laneName,
+                    nodes: []
+                };
+                activity.groups = activity.groups || [];
+                activity.groups.push(partition);
+                partitionsMap[laneName] = partition;
+            }
+            currentPartition = partitionsMap[laneName];
+            return;
+        }
+
+        if (line === 'start') {
+            addNode("UMLInitialNode", "");
+        } else if (line === 'stop' || line === 'end') {
+            addNode("UMLActivityFinalNode", "");
+            lastNodes = [];
+        } else if (line.startsWith(':')) {
+            if (line.endsWith(';')) {
+                const actionName = line.substring(1, line.length - 1).trim();
+                addNode("UMLAction", actionName);
+            } else {
+                isMultilineAction = true;
+                currentActionText = line.substring(1);
+            }
+        } else if (line.startsWith('if') && line.includes('(')) {
+            const match = line.match(/if\s*\((.*?)\)/);
+            const condition = match ? match[1] : "";
+            const decisionNode = addNode("UMLDecisionNode", condition);
+            stack.push({ type: 'if', decisionNode: decisionNode, endNodes: [] });
+            lastNodes = [decisionNode];
+        } else if (line.startsWith('else')) {
+            if (stack.length > 0 && stack[stack.length - 1].type === 'if') {
+                const currentIf = stack[stack.length - 1];
+                currentIf.endNodes.push(...lastNodes);
+                lastNodes = [currentIf.decisionNode];
+            }
+        } else if (line.startsWith('endif')) {
+            if (stack.length > 0 && stack[stack.length - 1].type === 'if') {
+                const currentIf = stack.pop();
+                currentIf.endNodes.push(...lastNodes);
+                
+                const mergeNode = {
+                    _type: "UMLMergeNode",
+                    _id: generateId(),
+                    _parent: { "$ref": activity._id },
+                    name: ""
+                };
+                activity.nodes.push(mergeNode);
+                
+                currentIf.endNodes.forEach(n => {
+                    if (n) {
+                        const edge = {
+                            _type: "UMLControlFlow",
+                            _id: generateId(),
+                            _parent: { "$ref": activity._id },
+                            source: { "$ref": n._id },
+                            target: { "$ref": mergeNode._id }
+                        };
+                        activity.edges.push(edge);
+                    }
+                });
+                lastNodes = [mergeNode];
+            }
+        } else if (line === 'repeat') {
+            const mergeNode = addNode("UMLMergeNode", "");
+            stack.push({ type: 'repeat', mergeNode: mergeNode });
+            lastNodes = [mergeNode];
+        } else if (line.startsWith('repeat while') || line.startsWith('repeatwhile')) {
+            if (stack.length > 0 && stack[stack.length - 1].type === 'repeat') {
+                const currentRepeat = stack.pop();
+                
+                const match = line.match(/repeat\s*while\s*\((.*?)\)/);
+                const condition = match ? match[1] : "";
+                
+                const decisionNode = addNode("UMLDecisionNode", condition);
+                
+                const loopEdge = {
+                    _type: "UMLControlFlow",
+                    _id: generateId(),
+                    _parent: { "$ref": activity._id },
+                    source: { "$ref": decisionNode._id },
+                    target: { "$ref": currentRepeat.mergeNode._id }
+                };
+                activity.edges.push(loopEdge);
+                
+                lastNodes = [decisionNode];
+            }
+        } else if (line.startsWith('while') && line.includes('(')) {
+            const match = line.match(/while\s*\((.*?)\)/);
+            const condition = match ? match[1] : "";
+            
+            const mergeNode = addNode("UMLMergeNode", "");
+            const decisionNode = {
+                _type: "UMLDecisionNode",
+                _id: generateId(),
+                _parent: { "$ref": activity._id },
+                name: condition
+            };
+            activity.nodes.push(decisionNode);
+            
+            const edge = {
+                _type: "UMLControlFlow",
+                _id: generateId(),
+                _parent: { "$ref": activity._id },
+                source: { "$ref": mergeNode._id },
+                target: { "$ref": decisionNode._id }
+            };
+            activity.edges.push(edge);
+
+            stack.push({ type: 'while', mergeNode: mergeNode, decisionNode: decisionNode });
+            lastNodes = [decisionNode];
+        } else if (line === 'endwhile' || line === 'end while') {
+            if (stack.length > 0 && stack[stack.length - 1].type === 'while') {
+                const currentWhile = stack.pop();
+                
+                lastNodes.forEach(lastNode => {
+                    if (lastNode) {
+                        const edge = {
+                            _type: "UMLControlFlow",
+                            _id: generateId(),
+                            _parent: { "$ref": activity._id },
+                            source: { "$ref": lastNode._id },
+                            target: { "$ref": currentWhile.mergeNode._id }
+                        };
+                        activity.edges.push(edge);
+                    }
+                });
+                
+                lastNodes = [currentWhile.decisionNode];
+            }
+        } else if (line.startsWith('fork')) {
+            if (line.startsWith('fork again')) {
+                if (stack.length > 0 && stack[stack.length - 1].type === 'fork') {
+                    const currentFork = stack[stack.length - 1];
+                    currentFork.endNodes.push(...lastNodes);
+                    lastNodes = [currentFork.forkNode];
+                }
+            } else {
+                const forkNode = addNode("UMLForkNode", "");
+                stack.push({ type: 'fork', forkNode: forkNode, endNodes: [] });
+                lastNodes = [forkNode];
+            }
+        } else if (line.startsWith('end fork') || line.startsWith('endfork')) {
+            if (stack.length > 0 && stack[stack.length - 1].type === 'fork') {
+                const currentFork = stack.pop();
+                currentFork.endNodes.push(...lastNodes);
+                
+                const joinNode = {
+                    _type: "UMLJoinNode",
+                    _id: generateId(),
+                    _parent: { "$ref": activity._id },
+                    name: ""
+                };
+                activity.nodes.push(joinNode);
+                
+                currentFork.endNodes.forEach(n => {
+                    if (n) {
+                        const edge = {
+                            _type: "UMLControlFlow",
+                            _id: generateId(),
+                            _parent: { "$ref": activity._id },
+                            source: { "$ref": n._id },
+                            target: { "$ref": joinNode._id }
+                        };
+                        activity.edges.push(edge);
+                    }
+                });
+                lastNodes = [joinNode];
+            }
+        }
+    });
+
+    return project;
+}
+
 // UI Interaction
 document.addEventListener('DOMContentLoaded', () => {
     const convertBtn = document.getElementById('convert-btn');
@@ -270,6 +629,8 @@ document.addEventListener('DOMContentLoaded', () => {
     diagramTypeSelect.addEventListener('change', (e) => {
         if (e.target.value === 'usecase') {
             inputArea.placeholder = "@startuml\nactor User\nusecase \"Login\" as UC1\nUser --> UC1\n@enduml";
+        } else if (e.target.value === 'activity') {
+            inputArea.placeholder = "@startuml\nstart\n:Action 1;\nif (condition?) then (yes)\n  :Action 2;\nelse (no)\n  :Action 3;\nendif\nstop\n@enduml";
         } else {
             inputArea.placeholder = "@startuml\nclass User {\n  + login()\n}\n@enduml";
         }
