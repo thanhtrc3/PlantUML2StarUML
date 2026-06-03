@@ -280,6 +280,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const diagramType = diagramTypeSelect.value;
         if (!pumlText.trim()) return;
         
+        // Render PlantUML Preview
+        const previewImg = document.getElementById('diagram-preview');
+        const previewPlaceholder = document.getElementById('preview-placeholder');
+        if (window.plantumlEncoder) {
+            try {
+                const encoded = plantumlEncoder.encode(pumlText);
+                previewImg.src = `https://www.plantuml.com/plantuml/svg/${encoded}`;
+                previewImg.style.display = 'block';
+                previewPlaceholder.style.display = 'none';
+            } catch (e) {
+                console.error("Failed to render PlantUML diagram", e);
+                previewPlaceholder.textContent = "Error rendering preview";
+                previewPlaceholder.style.display = 'block';
+                previewImg.style.display = 'none';
+            }
+        }
+        
         try {
             const mdjObject = parsePlantUML(pumlText, diagramType);
             currentMDJ = JSON.stringify(mdjObject, null, 2);

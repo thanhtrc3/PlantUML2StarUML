@@ -102,6 +102,7 @@ h1 span {
     overflow: hidden;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 500px; /* Fixed height to prevent infinite stretching */
 }
 
 .editor-pane:hover {
@@ -136,7 +137,6 @@ h1 span {
 textarea, .output-container {
     flex: 1;
     width: 100%;
-    min-height: 400px;
     padding: 1.5rem;
     background: transparent;
     border: none;
@@ -145,6 +145,7 @@ textarea, .output-container {
     font-size: 0.95rem;
     resize: none;
     outline: none;
+    overflow-y: auto;
 }
 
 textarea::placeholder {
@@ -153,6 +154,34 @@ textarea::placeholder {
 
 .output-container {
     overflow-y: auto;
+}
+
+.preview-workspace {
+    margin-top: 1rem;
+}
+
+.preview-pane {
+    height: auto;
+    min-height: 500px;
+}
+
+.preview-container {
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0 0 16px 16px;
+}
+
+#diagram-preview {
+    max-width: 100%;
+    height: auto;
+    display: none;
+}
+
+#preview-placeholder {
+    color: #94A3B8;
+    font-family: var(--font-sans);
 }
 
 pre {

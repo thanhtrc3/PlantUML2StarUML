@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/plantuml-encoder/dist/plantuml-encoder.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -86,6 +87,19 @@ User "1" --> "1" System : uses
             </div>
         </main>
         
+        <div class="workspace preview-workspace">
+            <div class="editor-pane preview-pane">
+                <div class="pane-header">
+                    <h2>Diagram Preview</h2>
+                    <span class="badge">PlantUML</span>
+                </div>
+                <div class="output-container preview-container">
+                    <img id="diagram-preview" src="" alt="Diagram Preview">
+                    <div id="preview-placeholder">Click Convert to generate preview...</div>
+                </div>
+            </div>
+        </div>
+
         <footer>
             <p>Made with ❤️ by Agent. Note: Visual layouts must be drawn manually in StarUML after importing.</p>
         </footer>
