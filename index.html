@@ -38,11 +38,25 @@
             <p class="subtitle">Convert your PlantUML code to a structured StarUML project (.mdj) instantly.</p>
         </header>
 
-        <main class="workspace">
-            <div class="editor-pane">
+        <main class="workspace compact-workspace">
+            <div class="editor-pane source-pane">
                 <div class="pane-header">
-                    <h2>PlantUML Source</h2>
-                    <span class="badge">.puml</span>
+                    <div class="header-title">
+                        <h2>PlantUML Source</h2>
+                        <span class="badge">.puml</span>
+                    </div>
+                    <div class="header-controls">
+                        <select id="diagram-type" class="custom-select small-select">
+                            <option value="class">Class</option>
+                            <option value="usecase">Use Case</option>
+                            <option value="activity">Activity</option>
+                            <option value="sequence">Sequence</option>
+                        </select>
+                        <button id="convert-btn" class="btn primary-btn small-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            Convert
+                        </button>
+                    </div>
                 </div>
                 <textarea id="puml-input" placeholder="Paste your @startuml code here..." spellcheck="false">@startuml
 class User {
@@ -60,46 +74,33 @@ User "1" --> "1" System : uses
 @enduml</textarea>
             </div>
 
-            <div class="controls-pane">
-                <select id="diagram-type" class="custom-select">
-                    <option value="class">Class Diagram</option>
-                    <option value="usecase">Use Case Diagram</option>
-                    <option value="activity">Activity Diagram</option>
-                </select>
+            <div class="editor-pane result-pane">
+                <div class="pane-header tabs-header">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-target="preview-view">Preview</button>
+                        <button class="tab-btn" data-target="code-view">StarUML (.mdj)</button>
+                    </div>
+                    <button id="download-btn" class="btn secondary-btn small-btn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </button>
+                </div>
                 
-                <button id="convert-btn" class="btn primary-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    Convert
-                </button>
-            </div>
-
-            <div class="editor-pane">
-                <div class="pane-header">
-                    <h2>StarUML Structure</h2>
-                    <span class="badge">.mdj</span>
+                <div class="pane-content">
+                    <div id="preview-view" class="tab-content active">
+                        <div class="output-container preview-container">
+                            <img id="diagram-preview" src="" alt="Diagram Preview">
+                            <div id="preview-placeholder">Click Convert to generate preview...</div>
+                        </div>
+                    </div>
+                    <div id="code-view" class="tab-content">
+                        <div class="output-container">
+                            <pre id="mdj-output">{"_type": "Project", ...}</pre>
+                        </div>
+                    </div>
                 </div>
-                <div class="output-container">
-                    <pre id="mdj-output">{"_type": "Project", ...}</pre>
-                </div>
-                <button id="download-btn" class="btn secondary-btn" disabled>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download .mdj
-                </button>
             </div>
         </main>
-        
-        <div class="workspace preview-workspace">
-            <div class="editor-pane preview-pane">
-                <div class="pane-header">
-                    <h2>Diagram Preview</h2>
-                    <span class="badge">PlantUML</span>
-                </div>
-                <div class="output-container preview-container">
-                    <img id="diagram-preview" src="" alt="Diagram Preview">
-                    <div id="preview-placeholder">Click Convert to generate preview...</div>
-                </div>
-            </div>
-        </div>
 
         <footer>
             <p>Made with ❤️ by Agent. Note: Visual layouts must be drawn manually in StarUML after importing.</p>

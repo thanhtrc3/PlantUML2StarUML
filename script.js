@@ -6,6 +6,9 @@ function parsePlantUML(puml, diagramType = 'class') {
     if (diagramType === 'activity') {
         return parseActivityDiagram(puml);
     }
+    if (diagramType === 'sequence') {
+        return parseSequenceDiagram(puml);
+    }
     const lines = puml.split('\n');
     
     // Core model
@@ -613,6 +616,168 @@ function parseActivityDiagram(puml) {
         }
     });
 
+    // Post-processing to add meaningful names to control nodes
+    const nodeById = {};
+    activity.nodes.forEach(n => nodeById[n._id] = n);
+
+    const getShortName = (n) => {
+        if (n._type === "UMLAction") return n.name || "Action";
+        if (n._type === "UMLInitialNode") return "Start";
+        if (n._type === "UMLActivityFinalNode") return "End";
+        return n._type.replace('UML', '').replace('Node', '');
+    };
+
+    activity.nodes.forEach(node => {
+        if (["UMLDecisionNode", "UMLMergeNode", "UMLForkNode", "UMLJoinNode"].includes(node._type)) {
+            const incoming = activity.edges.filter(e => e.target["$ref"] === node._id);
+            const outgoing = activity.edges.filter(e => e.source["$ref"] === node._id);
+            
+            const getNames = (edges, isSource) => {
+                return edges.map(e => {
+                    const nId = isSource ? e.source["$ref"] : e.target["$ref"];
+                    const n = nodeById[nId];
+                    return n ? getShortName(n) : "";
+                }).filter(name => name).join(' + ');
+            };
+            
+            const inNames = getNames(incoming, true);
+            const outNames = getNames(outgoing, false);
+            
+            const typeStr = node._type.replace('UML', '').replace('Node', '');
+            
+            let newName = `${typeStr}`;
+            if (inNames) newName += ` ${inNames}`;
+            if (outNames) newName += ` -> ${outNames}`;
+            
+            node.name = newName;
+        }
+    });
+
+    return project;
+}
+
+function parseSequenceDiagram(puml) {
+    const lines = puml.split('\n');
+    const project = {
+        _type: "Project",
+        _id: generateId(),
+        name: "PlantUML_Import",
+        ownedElements: [
+            {
+                _type: "UMLModel",
+                _id: generateId(),
+                _parent: { "$ref": null },
+                name: "SequenceModel",
+                ownedElements: []
+            }
+        ]
+    };
+    
+    const model = project.ownedElements[0];
+    model._parent = { "$ref": project._id };
+    
+    const collaboration = {
+        _type: "UMLCollaboration",
+        _id: generateId(),
+        _parent: { "$ref": model._id },
+        name: "Collaboration1",
+        ownedElements: []
+    };
+    model.ownedElements.push(collaboration);
+
+    const interaction = {
+        _type: "UMLInteraction",
+        _id: generateId(),
+        _parent: { "$ref": collaboration._id },
+        name: "Interaction1",
+        ownedElements: [],
+        participants: [],
+        messages: []
+    };
+    collaboration.ownedElements.push(interaction);
+
+    const sequenceDiagram = {
+        _type: "UMLSequenceDiagram",
+        _id: generateId(),
+        _parent: { "$ref": interaction._id },
+        name: "Main",
+        ownedViews: []
+    };
+    interaction.ownedElements.push(sequenceDiagram);
+
+    const participantsMap = {};
+
+    function getOrCreateParticipant(name) {
+        if (!participantsMap[name]) {
+            const lifeline = {
+                _type: "UMLLifeline",
+                _id: generateId(),
+                _parent: { "$ref": interaction._id },
+                name: name
+            };
+            interaction.participants.push(lifeline);
+            participantsMap[name] = lifeline;
+        }
+        return participantsMap[name];
+    }
+
+    lines.forEach(line => {
+        line = line.trim();
+        if (!line || line.startsWith('@') || line.startsWith("'") || line.startsWith("skinparam")) return;
+
+        const partMatch = line.match(/^(actor|participant|boundary|control|entity|database|collections)\s+"?([^"{]+)"?(?:\s+as\s+([a-zA-Z0-9_]+))?/);
+        if (partMatch) {
+            const name = partMatch[2].trim();
+            const alias = partMatch[3] ? partMatch[3].trim() : name;
+            const lifeline = getOrCreateParticipant(name);
+            if (alias !== name) {
+                participantsMap[alias] = lifeline;
+            }
+            return;
+        }
+
+        const msgMatch = line.match(/^("?[^"]+"?|[a-zA-Z0-9_]+)\s*(->>|->|-->>|-->|<-|<<-|<--|<<--)\s*("?[^"]+"?|[a-zA-Z0-9_]+)(?:\s*:\s*(.*))?$/);
+        if (msgMatch) {
+            let srcName = msgMatch[1].replace(/"/g, '');
+            let arrow = msgMatch[2];
+            let tgtName = msgMatch[3].replace(/"/g, '');
+            let msgText = msgMatch[4] ? msgMatch[4].trim() : "";
+
+            let srcLifeline = getOrCreateParticipant(srcName);
+            let tgtLifeline = getOrCreateParticipant(tgtName);
+            
+            if (arrow.includes('<')) {
+                const temp = srcLifeline;
+                srcLifeline = tgtLifeline;
+                tgtLifeline = temp;
+                
+                if (arrow === '<-') arrow = '->';
+                else if (arrow === '<--') arrow = '-->';
+                else if (arrow === '<<-') arrow = '->>';
+                else if (arrow === '<<--') arrow = '-->>';
+            }
+
+            let messageSort = "synchCall";
+            if (arrow === '-->' || arrow === '-->>') {
+                messageSort = "reply";
+            } else if (arrow === '->>') {
+                messageSort = "asynchCall";
+            }
+
+            const message = {
+                _type: "UMLMessage",
+                _id: generateId(),
+                _parent: { "$ref": interaction._id },
+                name: msgText,
+                source: { "$ref": srcLifeline._id },
+                target: { "$ref": tgtLifeline._id },
+                messageSort: messageSort
+            };
+            
+            interaction.messages.push(message);
+        }
+    });
+
     return project;
 }
 
@@ -631,6 +796,8 @@ document.addEventListener('DOMContentLoaded', () => {
             inputArea.placeholder = "@startuml\nactor User\nusecase \"Login\" as UC1\nUser --> UC1\n@enduml";
         } else if (e.target.value === 'activity') {
             inputArea.placeholder = "@startuml\nstart\n:Action 1;\nif (condition?) then (yes)\n  :Action 2;\nelse (no)\n  :Action 3;\nendif\nstop\n@enduml";
+        } else if (e.target.value === 'sequence') {
+            inputArea.placeholder = "@startuml\nactor User\nparticipant Server\nUser -> Server: Request\nServer --> User: Response\n@enduml";
         } else {
             inputArea.placeholder = "@startuml\nclass User {\n  + login()\n}\n@enduml";
         }
@@ -680,5 +847,20 @@ document.addEventListener('DOMContentLoaded', () => {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+    });
+
+    // Tab switching logic
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            btn.classList.add('active');
+            const targetId = btn.getAttribute('data-target');
+            document.getElementById(targetId).classList.add('active');
+        });
     });
 });
