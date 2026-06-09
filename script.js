@@ -778,11 +778,113 @@ function parseSequenceDiagram(puml) {
         }
     });
 
+    // Create Views for Sequence Diagram so they display automatically without dragging
+    const lifelineViewsMap = {};
+    interaction.participants.forEach((lifeline, index) => {
+        const leftX = 100 + index * 250;
+        const lifelineViewId = generateId();
+        const compId = generateId();
+        const lineId = generateId();
+        
+        const lifelineView = {
+            _type: "UMLSeqLifelineView",
+            _id: lifelineViewId,
+            _parent: { "$ref": sequenceDiagram._id },
+            model: { "$ref": lifeline._id },
+            subViews: [
+                {
+                    _type: "UMLNameCompartmentView",
+                    _id: compId,
+                    _parent: { "$ref": lifelineViewId },
+                    model: { "$ref": lifeline._id },
+                    subViews: [
+                        {
+                            _type: "UMLLabelView",
+                            _id: generateId(),
+                            _parent: { "$ref": compId },
+                            text: lifeline.name,
+                            left: leftX + 5,
+                            top: 105,
+                            width: 140,
+                            height: 13
+                        }
+                    ],
+                    left: leftX,
+                    top: 100,
+                    width: 150,
+                    height: 40
+                },
+                {
+                    _type: "UMLLinePartView",
+                    _id: lineId,
+                    _parent: { "$ref": lifelineViewId },
+                    model: { "$ref": lifeline._id },
+                    left: leftX + 75,
+                    top: 140,
+                    width: 1,
+                    height: 600
+                }
+            ],
+            left: leftX,
+            top: 100,
+            width: 150,
+            height: 640,
+            nameCompartment: { "$ref": compId },
+            linePart: { "$ref": lineId }
+        };
+        
+        sequenceDiagram.ownedViews.push(lifelineView);
+        lifelineViewsMap[lifeline._id] = {
+            id: lifelineViewId, lineId: lineId, x: leftX + 75 // center coordinate
+        };
+    });
+
+    interaction.messages.forEach((message, index) => {
+        const tailLifelineId = message.source["$ref"];
+        const headLifelineId = message.target["$ref"];
+        
+        const tailLifelineView = lifelineViewsMap[tailLifelineId];
+        const headLifelineView = lifelineViewsMap[headLifelineId];
+        
+        if (tailLifelineView && headLifelineView) {
+            const messageY = 200 + index * 40;
+            const messageViewId = generateId();
+            const edgeLabelId = generateId();
+            const messageView = {
+                _type: "UMLSeqMessageView",
+                _id: messageViewId,
+                _parent: { "$ref": sequenceDiagram._id },
+                model: { "$ref": message._id },
+                tail: { "$ref": tailLifelineView.lineId },
+                head: { "$ref": headLifelineView.lineId },
+                points: (tailLifelineView.id === headLifelineView.id) ? `${tailLifelineView.x}:${messageY};${tailLifelineView.x + 40}:${messageY};${tailLifelineView.x + 40}:${messageY + 20};${tailLifelineView.x}:${messageY + 20}` : `${tailLifelineView.x}:${messageY};${headLifelineView.x}:${messageY}`,
+                subViews: [
+                    {
+                        _type: "EdgeLabelView",
+                        _id: edgeLabelId,
+                        _parent: { "$ref": messageViewId },
+                        model: { "$ref": message._id },
+                        font: "Arial;13;0",
+                        left: Math.min(tailLifelineView.x, headLifelineView.x) + Math.abs(tailLifelineView.x - headLifelineView.x) / 2 - 50,
+                        top: messageY - 15,
+                        width: 100,
+                        height: 13,
+                        text: message.name,
+                        direction: 0
+                    }
+                ],
+                nameLabel: { "$ref": edgeLabelId }
+            };
+            sequenceDiagram.ownedViews.push(messageView);
+        }
+    });
+
     return project;
 }
 
 // UI Interaction
 document.addEventListener('DOMContentLoaded', () => {
+    mermaid.initialize({ startOnLoad: false, theme: 'default' });
     const convertBtn = document.getElementById('convert-btn');
     const downloadBtn = document.getElementById('download-btn');
     const inputArea = document.getElementById('puml-input');
@@ -798,6 +900,8 @@ document.addEventListener('DOMContentLoaded', () => {
             inputArea.placeholder = "@startuml\nstart\n:Action 1;\nif (condition?) then (yes)\n  :Action 2;\nelse (no)\n  :Action 3;\nendif\nstop\n@enduml";
         } else if (e.target.value === 'sequence') {
             inputArea.placeholder = "@startuml\nactor User\nparticipant Server\nUser -> Server: Request\nServer --> User: Response\n@enduml";
+        } else if (e.target.value === 'mermaid-sequence') {
+            inputArea.placeholder = "sequenceDiagram\nactor User\nparticipant Server\nUser->>Server: Request\nServer-->>User: Response";
         } else {
             inputArea.placeholder = "@startuml\nclass User {\n  + login()\n}\n@enduml";
         }
@@ -808,10 +912,34 @@ document.addEventListener('DOMContentLoaded', () => {
         const diagramType = diagramTypeSelect.value;
         if (!pumlText.trim()) return;
         
-        // Render PlantUML Preview
+        // Render Preview
         const previewImg = document.getElementById('diagram-preview');
         const previewPlaceholder = document.getElementById('preview-placeholder');
-        if (window.plantumlEncoder) {
+        const previewContainer = document.querySelector('.preview-container');
+        
+        // Xóa preview mermaid cũ nếu có
+        const oldMermaid = document.getElementById('mermaid-preview-div');
+        if (oldMermaid) oldMermaid.remove();
+
+        if (diagramType === 'mermaid-sequence') {
+            previewImg.style.display = 'none';
+            previewPlaceholder.style.display = 'none';
+            
+            const mermaidDiv = document.createElement('div');
+            mermaidDiv.id = 'mermaid-preview-div';
+            mermaidDiv.className = 'mermaid';
+            mermaidDiv.textContent = pumlText;
+            previewContainer.appendChild(mermaidDiv);
+            
+            try {
+                mermaid.init(undefined, mermaidDiv);
+            } catch (e) {
+                console.error("Failed to render Mermaid diagram", e);
+                previewPlaceholder.textContent = "Lỗi khi render Mermaid preview: " + e.message;
+                previewPlaceholder.style.display = 'block';
+                mermaidDiv.style.display = 'none';
+            }
+        } else if (window.plantumlEncoder) {
             try {
                 const encoded = plantumlEncoder.encode(pumlText);
                 previewImg.src = `https://www.plantuml.com/plantuml/svg/${encoded}`;
@@ -826,7 +954,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         try {
-            const mdjObject = parsePlantUML(pumlText, diagramType);
+            let mdjObject;
+            if (diagramType === 'mermaid-sequence') {
+                mdjObject = parseMermaidSequenceDiagram(pumlText);
+            } else {
+                mdjObject = parsePlantUML(pumlText, diagramType);
+            }
             currentMDJ = JSON.stringify(mdjObject, null, 2);
             outputArea.textContent = currentMDJ;
             downloadBtn.disabled = false;
@@ -864,3 +997,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+

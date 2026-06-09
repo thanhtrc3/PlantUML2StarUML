@@ -1,0 +1,1101 @@
+{
+  "_type": "Project",
+  "_id": "AAAAAJIKRRWY5",
+  "name": "PlantUML_Import",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAW59RS7IC",
+      "name": "SequenceModel",
+      "ownedElements": [
+        {
+          "_type": "UMLCollaboration",
+          "_id": "AAAAAXS01JBE7",
+          "_parent": {
+            "$ref": "AAAAAW59RS7IC"
+          },
+          "name": "Collaboration1",
+          "ownedElements": [
+            {
+              "_type": "UMLInteraction",
+              "_id": "AAAAAOBOQO97K",
+              "_parent": {
+                "$ref": "AAAAAXS01JBE7"
+              },
+              "name": "Interaction1",
+              "ownedElements": [
+                {
+                  "_type": "UMLSequenceDiagram",
+                  "_id": "AAAAAL21CBEHA",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "Main",
+                  "ownedViews": [
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAARV07TKW4",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAASFWTD5M0"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAS0496R6Q",
+                          "_parent": {
+                            "$ref": "AAAAARV07TKW4"
+                          },
+                          "model": {
+                            "$ref": "AAAAASFWTD5M0"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "UMLLabelView",
+                              "_id": "AAAAA13NRHHEB",
+                              "_parent": {
+                                "$ref": "AAAAAS0496R6Q"
+                              },
+                              "text": "Khách Hàng",
+                              "left": 105,
+                              "top": 105,
+                              "width": 140,
+                              "height": 13
+                            }
+                          ],
+                          "left": 100,
+                          "top": 100,
+                          "width": 150,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAASIBFU8OF",
+                          "_parent": {
+                            "$ref": "AAAAARV07TKW4"
+                          },
+                          "model": {
+                            "$ref": "AAAAASFWTD5M0"
+                          },
+                          "left": 175,
+                          "top": 140,
+                          "width": 1,
+                          "height": 600
+                        }
+                      ],
+                      "left": 100,
+                      "top": 100,
+                      "width": 150,
+                      "height": 640,
+                      "nameCompartment": {
+                        "$ref": "AAAAAS0496R6Q"
+                      },
+                      "linePart": {
+                        "$ref": "AAAAASIBFU8OF"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAAZ1QI0BC3",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAAABJQAWP2"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAA3DCWWVRO",
+                          "_parent": {
+                            "$ref": "AAAAAZ1QI0BC3"
+                          },
+                          "model": {
+                            "$ref": "AAAAAABJQAWP2"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "UMLLabelView",
+                              "_id": "AAAAAXXY61Z6V",
+                              "_parent": {
+                                "$ref": "AAAAA3DCWWVRO"
+                              },
+                              "text": "Giao Diện Gia Hạn",
+                              "left": 355,
+                              "top": 105,
+                              "width": 140,
+                              "height": 13
+                            }
+                          ],
+                          "left": 350,
+                          "top": 100,
+                          "width": 150,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAAS6T9SYNM",
+                          "_parent": {
+                            "$ref": "AAAAAZ1QI0BC3"
+                          },
+                          "model": {
+                            "$ref": "AAAAAABJQAWP2"
+                          },
+                          "left": 425,
+                          "top": 140,
+                          "width": 1,
+                          "height": 600
+                        }
+                      ],
+                      "left": 350,
+                      "top": 100,
+                      "width": 150,
+                      "height": 640,
+                      "nameCompartment": {
+                        "$ref": "AAAAA3DCWWVRO"
+                      },
+                      "linePart": {
+                        "$ref": "AAAAAS6T9SYNM"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAAM3MCZ72L",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAA4KPDE30N"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAATFFKN2FV",
+                          "_parent": {
+                            "$ref": "AAAAAM3MCZ72L"
+                          },
+                          "model": {
+                            "$ref": "AAAAA4KPDE30N"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "UMLLabelView",
+                              "_id": "AAAAALALRE7SU",
+                              "_parent": {
+                                "$ref": "AAAAATFFKN2FV"
+                              },
+                              "text": "Hợp Đồng",
+                              "left": 605,
+                              "top": 105,
+                              "width": 140,
+                              "height": 13
+                            }
+                          ],
+                          "left": 600,
+                          "top": 100,
+                          "width": 150,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAA3E3WCGL0",
+                          "_parent": {
+                            "$ref": "AAAAAM3MCZ72L"
+                          },
+                          "model": {
+                            "$ref": "AAAAA4KPDE30N"
+                          },
+                          "left": 675,
+                          "top": 140,
+                          "width": 1,
+                          "height": 600
+                        }
+                      ],
+                      "left": 600,
+                      "top": 100,
+                      "width": 150,
+                      "height": 640,
+                      "nameCompartment": {
+                        "$ref": "AAAAATFFKN2FV"
+                      },
+                      "linePart": {
+                        "$ref": "AAAAA3E3WCGL0"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAAGR80KXA9",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAA7NRUOGLK"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAC8PTB5W1",
+                          "_parent": {
+                            "$ref": "AAAAAGR80KXA9"
+                          },
+                          "model": {
+                            "$ref": "AAAAA7NRUOGLK"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "UMLLabelView",
+                              "_id": "AAAAAX7D87U07",
+                              "_parent": {
+                                "$ref": "AAAAAC8PTB5W1"
+                              },
+                              "text": "Hóa Đơn",
+                              "left": 855,
+                              "top": 105,
+                              "width": 140,
+                              "height": 13
+                            }
+                          ],
+                          "left": 850,
+                          "top": 100,
+                          "width": 150,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAAGP0R6PL0",
+                          "_parent": {
+                            "$ref": "AAAAAGR80KXA9"
+                          },
+                          "model": {
+                            "$ref": "AAAAA7NRUOGLK"
+                          },
+                          "left": 925,
+                          "top": 140,
+                          "width": 1,
+                          "height": 600
+                        }
+                      ],
+                      "left": 850,
+                      "top": 100,
+                      "width": 150,
+                      "height": 640,
+                      "nameCompartment": {
+                        "$ref": "AAAAAC8PTB5W1"
+                      },
+                      "linePart": {
+                        "$ref": "AAAAAGP0R6PL0"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAA2J3VMVGQ",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAAXX3FMWIB"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAATGZUR6DI",
+                          "_parent": {
+                            "$ref": "AAAAA2J3VMVGQ"
+                          },
+                          "model": {
+                            "$ref": "AAAAAXX3FMWIB"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "UMLLabelView",
+                              "_id": "AAAAAOS6S21A4",
+                              "_parent": {
+                                "$ref": "AAAAATGZUR6DI"
+                              },
+                              "text": "Phiếu Gia Hạn",
+                              "left": 1105,
+                              "top": 105,
+                              "width": 140,
+                              "height": 13
+                            }
+                          ],
+                          "left": 1100,
+                          "top": 100,
+                          "width": 150,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAAEF1MBE9L",
+                          "_parent": {
+                            "$ref": "AAAAA2J3VMVGQ"
+                          },
+                          "model": {
+                            "$ref": "AAAAAXX3FMWIB"
+                          },
+                          "left": 1175,
+                          "top": 140,
+                          "width": 1,
+                          "height": 600
+                        }
+                      ],
+                      "left": 1100,
+                      "top": 100,
+                      "width": 150,
+                      "height": 640,
+                      "nameCompartment": {
+                        "$ref": "AAAAATGZUR6DI"
+                      },
+                      "linePart": {
+                        "$ref": "AAAAAEF1MBE9L"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAPAPGZ3M3",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAA2YEXJSFH"
+                      },
+                      "tail": {
+                        "$ref": "AAAAARV07TKW4"
+                      },
+                      "head": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "points": [
+                        {
+                          "x": 175,
+                          "y": 200
+                        },
+                        {
+                          "x": 425,
+                          "y": 200
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAXY0V3SVN",
+                          "_parent": {
+                            "$ref": "AAAAAPAPGZ3M3"
+                          },
+                          "model": {
+                            "$ref": "AAAAA2YEXJSFH"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 250.0,
+                          "top": 185,
+                          "width": 100,
+                          "height": 13,
+                          "text": "YêuCầuGiaHạn(MãHợpĐồng, ThờiGianGiaHạn)",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAXY0V3SVN"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAZFHEBKA8",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAA5JL2O21L"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "head": {
+                        "$ref": "AAAAAM3MCZ72L"
+                      },
+                      "points": [
+                        {
+                          "x": 425,
+                          "y": 240
+                        },
+                        {
+                          "x": 675,
+                          "y": 240
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAA1MPB5VIU",
+                          "_parent": {
+                            "$ref": "AAAAAZFHEBKA8"
+                          },
+                          "model": {
+                            "$ref": "AAAAA5JL2O21L"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 500.0,
+                          "top": 225,
+                          "width": 100,
+                          "height": 13,
+                          "text": "LấyThôngTin(MãHợpĐồng)",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAA1MPB5VIU"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAXNCT66Z2",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAAPBPCTD1D"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAM3MCZ72L"
+                      },
+                      "head": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "points": [
+                        {
+                          "x": 675,
+                          "y": 280
+                        },
+                        {
+                          "x": 425,
+                          "y": 280
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAMTR19X3B",
+                          "_parent": {
+                            "$ref": "AAAAAXNCT66Z2"
+                          },
+                          "model": {
+                            "$ref": "AAAAAPBPCTD1D"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 500.0,
+                          "top": 265,
+                          "width": 100,
+                          "height": 13,
+                          "text": "TrảVề(ThờiGianThuêGốc)",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAMTR19X3B"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAA3JP5L5SL",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAAQJJ8PX2S"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "head": {
+                        "$ref": "AAAAAGR80KXA9"
+                      },
+                      "points": [
+                        {
+                          "x": 425,
+                          "y": 320
+                        },
+                        {
+                          "x": 925,
+                          "y": 320
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAYZYZ75ED",
+                          "_parent": {
+                            "$ref": "AAAAA3JP5L5SL"
+                          },
+                          "model": {
+                            "$ref": "AAAAAQJJ8PX2S"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 625.0,
+                          "top": 305,
+                          "width": 100,
+                          "height": 13,
+                          "text": "KiểmTraCôngNợ(MãHợpĐồng)",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAYZYZ75ED"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAS6H8Q12K",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAANW730PK6"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAGR80KXA9"
+                      },
+                      "head": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "points": [
+                        {
+                          "x": 925,
+                          "y": 360
+                        },
+                        {
+                          "x": 425,
+                          "y": 360
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAJXNMZ0JM",
+                          "_parent": {
+                            "$ref": "AAAAAS6H8Q12K"
+                          },
+                          "model": {
+                            "$ref": "AAAAANW730PK6"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 625.0,
+                          "top": 345,
+                          "width": 100,
+                          "height": 13,
+                          "text": "TrảVề(TrạngTháiCôngNợ)",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAJXNMZ0JM"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAYGZOJ6L",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAADF8UCDLZ"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "head": {
+                        "$ref": "AAAAA2J3VMVGQ"
+                      },
+                      "points": [
+                        {
+                          "x": 425,
+                          "y": 400
+                        },
+                        {
+                          "x": 1175,
+                          "y": 400
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAJJQ2JDFP",
+                          "_parent": {
+                            "$ref": "AAAAAAYGZOJ6L"
+                          },
+                          "model": {
+                            "$ref": "AAAAADF8UCDLZ"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 750.0,
+                          "top": 385,
+                          "width": 100,
+                          "height": 13,
+                          "text": "TạoPhiếuGiaHạn(MãHợpĐồng, ThờiGianGiaHạn)",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAJJQ2JDFP"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAADR4BKG6",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAAQYB003GM"
+                      },
+                      "tail": {
+                        "$ref": "AAAAA2J3VMVGQ"
+                      },
+                      "head": {
+                        "$ref": "AAAAA2J3VMVGQ"
+                      },
+                      "points": [
+                        {
+                          "x": 1175,
+                          "y": 440
+                        },
+                        {
+                          "x": 1175,
+                          "y": 440
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAL4Q4QDEU",
+                          "_parent": {
+                            "$ref": "AAAAAADR4BKG6"
+                          },
+                          "model": {
+                            "$ref": "AAAAAQYB003GM"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 1125.0,
+                          "top": 425,
+                          "width": 100,
+                          "height": 13,
+                          "text": "LưuDữLiệu()",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAL4Q4QDEU"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAT1FIHNNT",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAA5YJXSQD5"
+                      },
+                      "tail": {
+                        "$ref": "AAAAA2J3VMVGQ"
+                      },
+                      "head": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "points": [
+                        {
+                          "x": 1175,
+                          "y": 480
+                        },
+                        {
+                          "x": 425,
+                          "y": 480
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAADHMM75SW",
+                          "_parent": {
+                            "$ref": "AAAAAT1FIHNNT"
+                          },
+                          "model": {
+                            "$ref": "AAAAA5YJXSQD5"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 750.0,
+                          "top": 465,
+                          "width": 100,
+                          "height": 13,
+                          "text": "TrảVề(ThànhCông)",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAADHMM75SW"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAHWUNK8PH",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAAA9L1QS8X"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "head": {
+                        "$ref": "AAAAARV07TKW4"
+                      },
+                      "points": [
+                        {
+                          "x": 425,
+                          "y": 520
+                        },
+                        {
+                          "x": 175,
+                          "y": 520
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAADG8UV8BA",
+                          "_parent": {
+                            "$ref": "AAAAAHWUNK8PH"
+                          },
+                          "model": {
+                            "$ref": "AAAAAA9L1QS8X"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 250.0,
+                          "top": 505,
+                          "width": 100,
+                          "height": 13,
+                          "text": "HiểnThịThôngBáo(\"Gia hạn văn phòng thành công\")",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAADG8UV8BA"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAG28CN5Y2",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAA5YNC0WGG"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "head": {
+                        "$ref": "AAAAARV07TKW4"
+                      },
+                      "points": [
+                        {
+                          "x": 425,
+                          "y": 560
+                        },
+                        {
+                          "x": 175,
+                          "y": 560
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAGLWT5Q8Q",
+                          "_parent": {
+                            "$ref": "AAAAAG28CN5Y2"
+                          },
+                          "model": {
+                            "$ref": "AAAAA5YNC0WGG"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 250.0,
+                          "top": 545,
+                          "width": 100,
+                          "height": 13,
+                          "text": "HiểnThịThôngBáo(\"Lỗi: Còn nợ tiền phòng hoặc dịch vụ\")",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAGLWT5Q8Q"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAYTYX0VJI",
+                      "_parent": {
+                        "$ref": "AAAAAL21CBEHA"
+                      },
+                      "model": {
+                        "$ref": "AAAAAK0923VSL"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAZ1QI0BC3"
+                      },
+                      "head": {
+                        "$ref": "AAAAARV07TKW4"
+                      },
+                      "points": [
+                        {
+                          "x": 425,
+                          "y": 600
+                        },
+                        {
+                          "x": 175,
+                          "y": 600
+                        }
+                      ],
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAFDB8EEMK",
+                          "_parent": {
+                            "$ref": "AAAAAYTYX0VJI"
+                          },
+                          "model": {
+                            "$ref": "AAAAAK0923VSL"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 250.0,
+                          "top": 585,
+                          "width": 100,
+                          "height": 13,
+                          "text": "HiểnThịThôngBáo(\"Lỗi: Thời gian gia hạn vượt quá nửa thời gian thuê gốc\")",
+                          "direction": 0
+                        }
+                      ],
+                      "nameLabel": {
+                        "$ref": "AAAAAFDB8EEMK"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "participants": [
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAASFWTD5M0",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "Khách Hàng"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAABJQAWP2",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "Giao Diện Gia Hạn"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAA4KPDE30N",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "Hợp Đồng"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAA7NRUOGLK",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "Hóa Đơn"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAXX3FMWIB",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "Phiếu Gia Hạn"
+                }
+              ],
+              "messages": [
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAA2YEXJSFH",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "YêuCầuGiaHạn(MãHợpĐồng, ThờiGianGiaHạn)",
+                  "source": {
+                    "$ref": "AAAAASFWTD5M0"
+                  },
+                  "target": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAA5JL2O21L",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "LấyThôngTin(MãHợpĐồng)",
+                  "source": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "target": {
+                    "$ref": "AAAAA4KPDE30N"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAPBPCTD1D",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "TrảVề(ThờiGianThuêGốc)",
+                  "source": {
+                    "$ref": "AAAAA4KPDE30N"
+                  },
+                  "target": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAQJJ8PX2S",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "KiểmTraCôngNợ(MãHợpĐồng)",
+                  "source": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "target": {
+                    "$ref": "AAAAA7NRUOGLK"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAANW730PK6",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "TrảVề(TrạngTháiCôngNợ)",
+                  "source": {
+                    "$ref": "AAAAA7NRUOGLK"
+                  },
+                  "target": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAADF8UCDLZ",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "TạoPhiếuGiaHạn(MãHợpĐồng, ThờiGianGiaHạn)",
+                  "source": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "target": {
+                    "$ref": "AAAAAXX3FMWIB"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAQYB003GM",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "LưuDữLiệu()",
+                  "source": {
+                    "$ref": "AAAAAXX3FMWIB"
+                  },
+                  "target": {
+                    "$ref": "AAAAAXX3FMWIB"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAA5YJXSQD5",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "TrảVề(ThànhCông)",
+                  "source": {
+                    "$ref": "AAAAAXX3FMWIB"
+                  },
+                  "target": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAA9L1QS8X",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "HiểnThịThôngBáo(\"Gia hạn văn phòng thành công\")",
+                  "source": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "target": {
+                    "$ref": "AAAAASFWTD5M0"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAA5YNC0WGG",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "HiểnThịThôngBáo(\"Lỗi: Còn nợ tiền phòng hoặc dịch vụ\")",
+                  "source": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "target": {
+                    "$ref": "AAAAASFWTD5M0"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAK0923VSL",
+                  "_parent": {
+                    "$ref": "AAAAAOBOQO97K"
+                  },
+                  "name": "HiểnThịThôngBáo(\"Lỗi: Thời gian gia hạn vượt quá nửa thời gian thuê gốc\")",
+                  "source": {
+                    "$ref": "AAAAAABJQAWP2"
+                  },
+                  "target": {
+                    "$ref": "AAAAASFWTD5M0"
+                  },
+                  "messageSort": "reply"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

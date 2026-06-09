@@ -1,0 +1,13 @@
+{
+  "menu": [
+    {
+      "id": "tools",
+      "submenu": [
+        {
+          "label": "Import PlantUML / Mermaid...",
+          "command": "plantuml:import"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "staruml-plantuml-mermaid",
+  "version": "1.0.0",
+  "description": "Convert PlantUML and Mermaid sequence diagrams to StarUML directly",
+  "main": "main.js",
+  "staruml": {
+    "title": "PlantUML & Mermaid Importer",
+    "menus": [
+      {
+        "id": "tools",
+        "items": [
+          {
+            "id": "plantuml.import",
+            "command": "plantuml:import",
+            "name": "Import PlantUML / Mermaid..."
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "id": "plantuml:import",
+        "name": "PlantUML/Mermaid: Import",
+        "description": "Import sequence diagram from PlantUML or Mermaid"
+      }
+    ]
+  }
+}
